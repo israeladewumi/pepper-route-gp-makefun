@@ -66,14 +66,14 @@ export function shotOne() {
   race.karts = [rivals[0], player, rivals[1], rivals[2], rivals[3], rivals[4], rivals[5], rivals[6]];
   const pepperLat = race.track.points[bend].pepperOffset;
   stagePack(race, bend, TRACK_SAMPLES * 2, [
-    [9, pepperLat + 18, 342],
+    [8, pepperLat + 18, 342],
     [0, pepperLat, 358],
-    [-8, pepperLat - 26, 336],
-    [-17, 30, 331],
-    [-27, -34, 324],
-    [-39, 12, 318],
-    [-52, -18, 309],
-    [-68, 26, 298],
+    [-6, pepperLat - 26, 336],
+    [-12, 30, 331],
+    [-18, -34, 324],
+    [-25, 12, 318],
+    [-32, -18, 309],
+    [-40, 26, 298],
   ]);
   player.drifting = true;
   player.driftCharge = 1.72;
@@ -122,14 +122,14 @@ export function shotTwo() {
   race.karts = [rivals[0], rivals[1], rivals[2], player, rivals[3], rivals[4], rivals[5], rivals[6]];
   const pepperLat = race.track.points[bend].pepperOffset;
   stagePack(race, bend, TRACK_SAMPLES, [
-    [26, -14, 338],
-    [15, 24, 332],
-    [6, pepperLat + 30, 305],
+    [18, -14, 338],
+    [11, 24, 332],
+    [5, pepperLat + 30, 305],
     [0, pepperLat - 6, 346],
-    [-9, -30, 329],
-    [-19, 18, 322],
-    [-31, -8, 314],
-    [-45, 32, 296],
+    [-6, -30, 329],
+    [-12, 18, 322],
+    [-19, -8, 314],
+    [-27, 32, 296],
   ]);
   player.shield = 6.4;
   player.boost = 0.9;
@@ -138,6 +138,7 @@ export function shotTwo() {
   for (const pt of player.trail) pt.boost = true;
   player.bestLap = 14.61;
   race.karts[2].spin = 0.85;
+  race.karts[2].angle += 2.4;
   race.karts[2].spins = 1;
   race.karts[0].item = itemById('zobo-shield');
   race.karts[1].item = itemById('suya-smoke');

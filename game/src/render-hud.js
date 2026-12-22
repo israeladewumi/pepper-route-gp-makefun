@@ -26,13 +26,13 @@ export function drawRaceHud(ctx, race, earnedCount) {
   // Position + lap, huge.
   text(ctx, 'POS', x + 22, 102, 17, PEPPER, 'left');
   text(ctx, player.position + '/' + race.karts.length, x + 22, 140, 52, INK, 'left');
-  text(ctx, 'LAP', x + 168, 102, 17, PEPPER, 'left');
+  text(ctx, 'LAP', x + 150, 102, 17, PEPPER, 'left');
   const lapLabel = player.finished ? 'FINISH' : player.lap + '/' + race.mode.laps;
-  text(ctx, lapLabel, x + 168, 140, player.finished ? 34 : 52, INK, 'left');
-  text(ctx, 'TIME ' + formatTime(race.time), x + 326, 102, 16, INK, 'right');
-  text(ctx, 'BEST ' + (player.bestLap ? formatTime(player.bestLap) : '--:--.--'), x + 326, 126, 15, '#6b4a2b', 'right');
+  text(ctx, lapLabel, x + 150, 138, player.finished ? 32 : 46, INK, 'left');
+  text(ctx, 'TIME ' + formatTime(race.time), x + 326, 96, 15, INK, 'right');
+  text(ctx, 'BEST ' + (player.bestLap ? formatTime(player.bestLap) : '--:--.--'), x + 326, 118, 14, '#6b4a2b', 'right');
   if (player.lap >= race.mode.laps && !player.finished) {
-    chip(ctx, 'FINAL LAP!', x + 196, 146, PEPPER, '#fff6e5', 15);
+    chip(ctx, 'FINAL LAP!', x + 226, 140, PEPPER, '#fff6e5', 14);
   }
 
   // Standings with colour dots and gaps.
@@ -113,7 +113,7 @@ function drawMinimap(ctx, race, x, y, w, h) {
     ctx.fill();
     ctx.stroke();
   }
-  text(ctx, 'MAP · ' + race.circuit.name.toUpperCase(), x + 4, y - 12, 12.5, PEPPER, 'left');
+  text(ctx, 'MAP', x + 4, y - 12, 12.5, PEPPER, 'left');
 }
 
 function drawItemSlot(ctx, race, x, y) {
@@ -146,7 +146,7 @@ function drawSpeedAndDrift(ctx, race, x, y) {
   bar(ctx, x, y + 12, 150, 13, kmh / 165, player.boost > 0 ? '#ff7b1c' : '#2a9db8');
   // Drift charge with tier ticks: WARM / HOT / PEPPER.
   const tier = driftTierFor(player.driftCharge);
-  text(ctx, 'DRIFT CHARGE', x + 168, y, 13, PEPPER, 'left');
+  text(ctx, 'DRIFT', x + 168, y, 13, PEPPER, 'left');
   text(ctx, tier ? tier.name + ' x' + tier.tier : player.drifting ? 'charging...' : 'steer hard!',
     x + 304, y, 16, tier ? tier.colour : '#8a7a63', 'right');
   bar(ctx, x + 168, y + 12, 136, 13, player.driftCharge / 1.9, tier ? tier.colour : GOLD);

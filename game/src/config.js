@@ -13,7 +13,7 @@ export const MODES = [
   { id: 'item-chaos', name: 'Item Chaos', laps: 3, items: true, aiSpeed: 1.04, mirror: false, races: 1, rule: 'double pickups, items every 6s' },
   { id: 'mirror', name: 'Mirror Market', laps: 3, items: true, aiSpeed: 1.02, mirror: true, races: 1, rule: 'every circuit flipped left-right' },
   { id: 'endurance', name: 'Endurance Cup', laps: 3, items: true, aiSpeed: 1.03, mirror: false, races: 3, rule: '3 races back to back, points carry' },
-  { id: 'championship', name: 'Championship', laps: 3, items: true, aiSpeed: 1.06, mirror: false, races: 12, rule: 'all 12 circuits, full points table' },
+  { id: 'championship', name: 'Championship', laps: 3, items: true, aiSpeed: 1.06, mirror: false, races: 12, rule: 'all 12 circuits, points table' },
 ];
 
 // Championship points for places 1..8.

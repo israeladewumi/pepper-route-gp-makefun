@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { statSync } from 'node:fs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const chrome = process.env.CHROME || '/opt/meta-chromium/chrome';
+const chrome = process.env.CHROME ||
+  join(process.env.HOME, 'workspace/tools/browsers/headless-shell/chrome-headless-shell-linux64/chrome-headless-shell');
 const port = 18761;
 const scenes = [
   ['1', '1-final-lap-drift.jpg'],
@@ -32,7 +33,7 @@ try {
       'http://localhost:' + port + '/?shot=' + scene,
     ], { stdio: 'pipe', timeout: 60000 });
     const jpg = join(root, 'screenshots', file);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-q:v', '5', jpg]);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-q:v', '7', jpg]);
     console.log(file, statSync(jpg).size, 'bytes');
   }
 } finally {

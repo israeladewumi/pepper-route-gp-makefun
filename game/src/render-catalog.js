@@ -35,9 +35,9 @@ export function drawCatalog(ctx, selectedCircuit, selectedRacer) {
     ctx.stroke();
     drawMiniOutline(ctx, circuit, x + 8, y + 6, 104, 62);
     text(ctx, String(i + 1), x + 176, y + 18, 17, circuit.accent, 'right');
-    text(ctx, circuit.name, x + 10, y + 80, 15.5, INK, 'left');
-    text(ctx, 'grip ' + circuit.grip.toFixed(2) + ' · ' + circuit.hazard, x + 10, y + 95, 12, '#5d4630', 'left');
-    if (selected) text(ctx, 'NEXT RACE', x + 182, y + 95, 11.5, PEPPER, 'right');
+    text(ctx, circuit.name, x + 10, y + 80, 15.5, circuit.theme === 'night' ? '#fff6e5' : INK, 'left');
+    text(ctx, 'grip ' + circuit.grip.toFixed(2) + ' · ' + circuit.hazard, x + 10, y + 95, 12, circuit.theme === 'night' ? '#ffd9a0' : '#5d4630', 'left');
+    if (selected) text(ctx, 'NEXT RACE', x + 182, y + 38, 12, PEPPER, 'right');
   });
   // Racers row: 8 faces + stats.
   panel(ctx, 16, 352, 1248, 168);
@@ -89,15 +89,12 @@ export function drawCatalog(ctx, selectedCircuit, selectedRacer) {
   // Modes strip.
   ctx.fillStyle = '#2b1a12';
   ctx.fillRect(0, 656, 1280, 64);
-  text(ctx, '6 MODES:', 24, 688, 18, '#ffb703', 'left');
-  let mx = 122;
-  for (const mode of MODES) {
-    ctx.font = '800 15px "Trebuchet MS", Verdana, sans-serif';
-    const label = mode.name + ' (' + mode.rule + ')';
-    text(ctx, label, mx, 688, 14.5, '#fff6e5', 'left');
-    mx += ctx.measureText(label).width + 26;
-    if (mx > 1120) break;
-  }
+  text(ctx, '6 MODES:', 24, 680, 18, '#ffb703', 'left');
+  MODES.forEach((mode, i) => {
+    const col = i % 3;
+    const row = Math.floor(i / 3);
+    text(ctx, mode.name + ' - ' + mode.rule, 122 + col * 392, 674 + row * 28, 15, '#fff6e5', 'left');
+  });
   drawPepper(ctx, 1246, 688, 30, 0.5);
 }
 

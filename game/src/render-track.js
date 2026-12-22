@@ -11,7 +11,7 @@ export function cameraFor(race) {
   return {
     x: p.x * 0.62 + ahead.x * 0.38,
     y: p.y * 0.62 + ahead.y * 0.38,
-    scale: 1.06,
+    scale: 1.0,
   };
 }
 
@@ -178,11 +178,11 @@ function drawScenery(ctx, race, camera) {
     harbour: ['container', 'crate', 'cone'], festival: ['drum', 'umbrella', 'lantern'],
     mangrove: ['palm', 'reed', 'rock'], pepper: ['pepperpile', 'stall', 'crate'],
   }[race.circuit.theme] || ['crate'];
-  for (let i = 0; i < 190; i++) {
+  for (let i = 0; i < 340; i++) {
     const wx = (random() - 0.5) * 2600;
     const wy = (random() - 0.5) * 1800;
     const kind = kinds[Math.floor(random() * kinds.length)];
-    const size = 16 + random() * 30;
+    const size = 20 + random() * 34;
     const s = worldToScreen(camera, wx, wy);
     if (s.x < TRACK_VIEW.x - 60 || s.x > TRACK_VIEW.x + TRACK_VIEW.w + 60 ||
         s.y < TRACK_VIEW.y - 60 || s.y > TRACK_VIEW.y + TRACK_VIEW.h + 60) continue;

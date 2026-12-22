@@ -17,15 +17,18 @@ export function drawMedalWall(ctx, state) {
     '  (12 circuits x 8 conditions)', 34, 98, 22, PEPPER, 'left');
   bar(ctx, 34, 112, 812, 16, earned.size / MEDALS.length, GOLD);
   // Condition legend.
-  MEDAL_CONDITIONS.forEach((cond, i) => {
+  const shortRules = ['Winner: finish 1st', 'Podium: top 3', 'Pepper: 3 tier-3 drifts',
+    'Clean: never spin', 'Comeback: +4 in a lap', 'Item Ace: 3 hits',
+    'Swift: lap under 0:15', 'Million: 1,000,000+'];
+  shortRules.forEach((line, i) => {
     const x = 34 + (i % 4) * 206;
     const y = 146 + Math.floor(i / 4) * 24;
-    text(ctx, cond.name + ': ' + cond.rule, x, y, 13, '#5d4630', 'left');
+    text(ctx, line, x, y, 13.5, '#5d4630', 'left');
   });
   // Grid: rows = circuits, cols = conditions.
-  const gx = 196;
+  const gx = 188;
   const gy = 204;
-  const cw = 80;
+  const cw = 74;
   const ch = 29;
   MEDAL_CONDITIONS.forEach((cond, c) => {
     text(ctx, cond.name.split(' ')[0].toUpperCase(), gx + c * cw + cw / 2, gy - 12, 12, PEPPER, 'center');
